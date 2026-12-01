@@ -8,3 +8,4 @@
 {"counts": {"JavaScript": 16, "No primary language": 1, "Python": 15, "Rust": 1}, "month": "2026-08-01", "private_counts": {}}
 {"counts": {}, "month": "2026-09-01", "private_counts": {}}
 {"counts": {"Python": 35, "Rust": 2, "Zig": 7}, "month": "2026-10-01", "private_counts": {}}
+{"counts": {"Cython": 13, "HTML": 14, "Jupyter Notebook": 2, "No primary language": 4, "Python": 112, "Rust": 24, "Zig": 39}, "month": "2026-11-01", "private_counts": {"Python": 118, "Zig": 1}}
