@@ -2,7 +2,17 @@
 
 A command-line tool that generates bar, line and stacked area charts in SVG format for a GitHub profile README. The charts show commit contributions by the primary language of each repository for calendar years, quarters or months.
 
-![Yearly GitHub commits by repository language](contributions.svg)
+### By year
+
+![Yearly GitHub commits by repository language](contributions-year.svg)
+
+### By quarter
+
+![Quarterly GitHub commits by repository language](contributions.svg)
+
+### By month
+
+![Monthly GitHub commits by repository language](contributions-month.svg)
 
 ## Generate the chart
 
@@ -118,12 +128,12 @@ Commit counts appear in the legend by default. Set `show_legend_counts = false`
 in the settings file or pass `--no-show-legend-counts` to hide them. Pass
 `--show-legend-counts` to enable them again for a run.
 
-## Daily updates with GitHub Actions
+## Automatic updates with GitHub Actions
 
 Add a repository Actions secret named `CONTRIBUTIONS_TOKEN` containing the
 GitHub token used to read contribution data. The **Update contributions chart**
-workflow runs daily at 01:00 UTC and can also be started from the Actions tab.
-It reads `contributions.toml` and pushes changes to the generated SVG and
+workflow runs every six hours and can also be started from the Actions tab.
+It reads `contributions.toml` and pushes changes to all three SVGs and
 historical cache to the default branch using the workflow's GitHub token.
 The separate **Check contributions chart** workflow verifies SVG generation
 from the committed cache on pushes and pull requests. It uses read-only
@@ -161,7 +171,7 @@ without this field are fetched again when you enable the option. Use
 Both the cached `private_counts` and an SVG generated with this option contain
 aggregate counts for private repositories. Committing those files publishes
 those counts to anyone who can read the repository. The update workflow
-commits changes under `cache/` as well as the configured SVG.
+commits changes under `cache/` along with all three SVGs.
 
 ## What the chart counts
 

@@ -27,15 +27,18 @@ jobs:
         with:
           version: '0.13.7'
 
-      - name: Generate the chart
+      - name: Generate the charts
         env:
           GITHUB_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN }}
-        run: uv run --locked contributions-by-language
+        run: |
+          uv run --locked contributions-by-language
+          uv run --locked contributions-by-language --group-by year --output contributions-year.svg
+          uv run --locked contributions-by-language --group-by month --output contributions-month.svg
 
       - name: Commit and push changes
         run: |
           output=$(uv run --locked python -c 'from contributions_by_language.settings import load_settings; print(load_settings([]).output)')
-          git --literal-pathspecs add -- "$output"
+          git --literal-pathspecs add -- "$output" contributions-year.svg contributions-month.svg
           if [[ -d cache ]]; then
             git add -- cache/
           fi
