@@ -16,7 +16,8 @@ A command-line tool that generates bar, line and stacked area charts in SVG form
 
 ## Generate the chart
 
-Run with Python 3.14 and uv. Set `GITHUB_TOKEN` (or `GH_TOKEN`) in your shell:
+Run with Python 3.14 and uv. The CLI reads `GITHUB_TOKEN` (or `GH_TOKEN`) from
+your environment. See [GitHub tokens](#github-tokens) for token requirements.
 
 ```sh
 export GITHUB_TOKEN='your-github-token'
@@ -41,11 +42,7 @@ Pass `--env-file .env` to have uv load the token for the command:
 uv run --env-file .env contributions-by-language username --years 5
 ```
 
-If your token is issued for more than three months, some organizations may
-block it under their [maximum token lifetime policy](https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization#enforcing-a-maximum-lifetime-policy-for-personal-access-tokens).
-Commits in those organizations can then be missing from the chart. Use a token
-with a lifetime of 90 days or less to reduce this risk. If you replace a token
-that had limited access, run once with `--refresh-cache` to reload historical data.
+Token lifetime guidance is in [GitHub tokens](#github-tokens).
 
 Copy the generated `contributions.svg` to the root of your profile repository (for example, `username/username`) and add this to its README.
 
@@ -130,14 +127,14 @@ in the settings file or pass `--no-show-legend-counts` to hide them. Pass
 
 ## Automatic updates with GitHub Actions
 
-Add a repository Actions secret named `CONTRIBUTIONS_TOKEN` containing the
-GitHub token used to read contribution data. The **Update contributions chart**
-workflow runs every six hours and can also be started from the Actions tab.
-It reads `contributions.toml` and pushes changes to all three SVGs and
-historical cache to the default branch using the workflow's GitHub token.
+The **Update contributions chart** workflow runs every six hours and can also
+be started from the Actions tab. It reads `contributions.toml` and pushes
+changes to all three SVGs and historical cache to the default branch. It uses
+the built-in `GITHUB_TOKEN` for public contribution data. See
+[GitHub tokens](#github-tokens) to configure private contributions.
 The separate **Check contributions chart** workflow verifies SVG generation
 from the committed cache on pushes and pull requests. It uses read-only
-permissions and requires no contribution token.
+permissions.
 
 ## Local cache
 
@@ -154,14 +151,34 @@ directory. You can commit these files and reuse them in another checkout.
 Use `--refresh-cache` to fetch the requested months again, for example after a
 repository's primary language changes.
 
-## Include private repositories
+## GitHub tokens
 
-Pass `--include-private` or set `include_private = true` to include commit
-contributions from private repositories. Use a classic GitHub personal access
-token with both scopes enabled on the same token:
+The CLI accepts a token from `GITHUB_TOKEN` or `GH_TOKEN`. For local runs, set
+an environment variable or use a `.env` file as shown above. A token's access
+determines which contributions GitHub returns. Some organizations enforce a
+maximum token lifetime; they may block tokens issued for more than three
+months under their [maximum token lifetime policy](https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-maximum-lifetime-policy-for-personal-access-tokens).
+Use a token with a lifetime of 90 days or less to reduce this risk. After
+replacing a token with one that has broader access, run once with
+`--refresh-cache` to reload historical data.
+
+For automatic updates, the built-in Actions `GITHUB_TOKEN` can read public
+contribution data and push chart updates. It cannot access private repositories
+or return private contribution counts. To include private contributions, set
+`GITHUB_TOKEN` in the generation step to a repository Actions secret such as
+`CONTRIBUTIONS_TOKEN`, containing a classic personal access token with both
+scopes enabled on the same token:
 
 - `repo` grants access to private repositories available to your account. [GitHub token scopes](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps)
 - `read:user` allows GitHub GraphQL to return private contributions. [GitHub GraphQL reference](https://docs.github.com/en/graphql/reference/users#contributionscollection)
+
+The PAT can also be used for local runs when `--include-private` is enabled.
+
+## Include private repositories
+
+Pass `--include-private` or set `include_private = true` to include commit
+contributions from private repositories. For token requirements, see
+[GitHub tokens](#github-tokens).
 
 Public and private counts use the same yearly files under `cache/`. The
 `private_counts` field is only used with `--include-private`. Older entries

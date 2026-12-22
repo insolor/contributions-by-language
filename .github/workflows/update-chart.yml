@@ -29,7 +29,9 @@ jobs:
 
       - name: Generate the charts
         env:
-          GITHUB_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Private contributions require a separate token with the required permissions:
+          # GITHUB_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN }}
         run: |
           uv run --locked contributions-by-language
           uv run --locked contributions-by-language --group-by year --output contributions-year.svg
