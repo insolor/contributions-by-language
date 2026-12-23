@@ -14,6 +14,30 @@ A command-line tool that generates bar, line and stacked area charts in SVG form
 
 ![Monthly GitHub commits by repository language](contributions-month.svg)
 
+## Use with your own GitHub profile
+
+1. **Create your own repository** by clicking **Use this template** → **Create a new repository** on GitHub (recommended for a clean history with GitHub Actions enabled), or fork the repository. Then clone your new repository locally.
+2. **Remove the existing cache and charts** so you do not keep another account's data:
+
+   ```sh
+   rm -rf cache/github-insolor contributions.svg contributions-year.svg contributions-month.svg
+   ```
+
+3. **Update `contributions.toml`**:
+   - Set `login` to your GitHub username.
+   - Set `include_private = false` to track public contributions with the built-in Actions `GITHUB_TOKEN`, or keep `include_private = true` and configure `CONTRIBUTIONS_TOKEN` in `.github/workflows/update-chart.yml` (see [GitHub tokens](#github-tokens)).
+   - Adjust `theme`, `group_by`, `chart_type`, `max_colors` and other options as needed (see [Settings file](#settings-file)).
+4. **Commit, push and generate the charts**:
+   - In your repository's **Actions** tab, open **Update contributions chart** and click **Run workflow** (if you forked instead of using the template, enable workflows first). It generates all three SVGs, commits your cache under `cache/github-<your-username>/` and refreshes the charts every six hours.
+   - Alternatively, generate the SVGs locally as shown in [Generate the chart](#generate-the-chart).
+5. **Embed a chart in your profile README** (`<username>/<username>/README.md`):
+
+   ```markdown
+   ![GitHub commits by repository language](https://raw.githubusercontent.com/<username>/<repo>/main/contributions.svg)
+   ```
+
+   Replace `contributions.svg` with `contributions-year.svg` or `contributions-month.svg` to show another grouping.
+
 ## Generate the chart
 
 Run with Python 3.14 and uv. The CLI reads `GITHUB_TOKEN` (or `GH_TOKEN`) from
