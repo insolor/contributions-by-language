@@ -9,3 +9,4 @@
 {"counts": {}, "month": "2026-09-01", "private_counts": {}}
 {"counts": {"Python": 35, "Rust": 2, "Zig": 7}, "month": "2026-10-01", "private_counts": {}}
 {"counts": {"Cython": 13, "HTML": 14, "Jupyter Notebook": 2, "No primary language": 4, "Python": 112, "Rust": 24, "Zig": 39}, "month": "2026-11-01", "private_counts": {"Python": 118, "Zig": 1}}
+{"counts": {"HTML": 4, "Lua": 11, "No primary language": 9, "Python": 115, "Rust": 31, "Zig": 358}, "month": "2026-12-01", "private_counts": {}}
